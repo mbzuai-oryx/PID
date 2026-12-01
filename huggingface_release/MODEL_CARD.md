@@ -37,7 +37,6 @@ category-conditioned detection, referring-expression grounding and pointing.
 - **Code:** [shubhamrpatle/PID](https://github.com/shubhamrpatle/PID)
 - **Project page:** [Parallel Instance Decoding](https://shubhamrpatle.github.io/PID/)
 - **Base model:** [nvidia/LocateAnything-3B](https://huggingface.co/nvidia/LocateAnything-3B)
-- **Training data:** [shubhampatle/Pixel-PIVR-Magnified-v2](https://huggingface.co/datasets/shubhampatle/Pixel-PIVR-Magnified-v2/tree/591d53da15234597941394f2848740151209434b/refwave_v6_xview_corrected_20260914)
 
 ## Model details
 
@@ -150,10 +149,6 @@ schedule, and seed 20260908.
 | Output head | 1e-6 | 5e-7 |
 | MoonViT | 1e-6 | 1e-6 |
 | Projector | 1e-5 | 1e-5 |
-
-The training records are available in the
-[`refwave_v6_xview_corrected_20260914`](https://huggingface.co/datasets/shubhampatle/Pixel-PIVR-Magnified-v2/tree/591d53da15234597941394f2848740151209434b/refwave_v6_xview_corrected_20260914)
-dataset release.
 
 ## Results
 
