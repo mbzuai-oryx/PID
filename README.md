@@ -34,6 +34,15 @@ Localization in Earth observation is challenging because aerial scenes are large
 - **Parallel address-conditioned box prediction.** A single model predicts both the point addresses and their boxes. With instance-isolated attention, each box depends only on the image, its reference and its own address, so all boxes are predicted in one parallel pass.
 - **Accuracy and decoding efficiency.** Under the same data, training curriculum and trainable components, PID outperforms the direct-box baseline by 8.3 F1@0.50 points on DIOR and 7.3 points on DOTAv2, and reduces complete-response latency by 22.4% on DIOR and 43.6% on DOTAv2, with a larger advantage in the denser DOTAv2 scenes.
 
+## 🤗 Model Weights and Data
+
+| Resource | Link |
+| --- | --- |
+| PID model weights (fully fine-tuned LocateAnything-3B, the checkpoint evaluated in the paper) | [shubhampatle/ParallelInstanceDecoding-LocateAnything-3B](https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B) |
+| Training data (images, annotations and the training records) | [shubhampatle/Pixel-PIVR-Magnified-v2](https://huggingface.co/datasets/shubhampatle/Pixel-PIVR-Magnified-v2/tree/591d53da15234597941394f2848740151209434b/refwave_v6_xview_corrected_20260914) |
+
+To evaluate the released weights, see the [evaluation guide](docs/EVALUATION.md). The weights keep the NVIDIA non-commercial license of LocateAnything-3B.
+
 ## 🛠️ Using the Code
 
 | Component | Location |
