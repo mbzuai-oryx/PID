@@ -72,7 +72,6 @@
               Code
             </a>
             <a class="button button-muted" href="https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B" target="_blank" rel="noreferrer">🤗 Model</a>
-            <a class="button button-muted" href="https://huggingface.co/datasets/shubhampatle/Pixel-PIVR-Magnified-v2/tree/591d53da15234597941394f2848740151209434b/refwave_v6_xview_corrected_20260914" target="_blank" rel="noreferrer">🤗 Data</a>
           </div>
         </div>
 
@@ -636,27 +635,42 @@
           <div class="paper-table-stack">
             <figure class="paper-table-card">
               <div class="paper-table-image-wrap">
-<!--GEN:table-ablation-->
+<!--GEN:table-ablation-a-->
 <table class="rt">
 <thead>
 <tr><th></th><th colspan="3" class="span">DIOR</th><th colspan="3" class="span">DOTAv2</th></tr>
 <tr><th>Model</th><th>F1@.5</th><th>F1@.75</th><th>mF1</th><th>F1@.5</th><th>F1@.75</th><th>mF1</th></tr>
 </thead><tbody>
-<tr class="grp"><th colspan="7">(A) Output formulation (matched training)</th></tr>
 <tr><th scope="row">LA-3B (FT)<sup>†</sup>, token</th><td>70.37</td><td>59.53</td><td>55.94</td><td>55.55</td><td>32.64</td><td>32.36</td></tr>
 <tr><th scope="row">LA-3B (FT)<sup>†</sup></th><td>73.94</td><td class="second">63.75</td><td>59.94</td><td>59.62</td><td>36.33</td><td>35.28</td></tr>
 <tr><th scope="row">LA-3B (FT, class-iso.)<sup>§</sup></th><td class="second">75.45</td><td>63.69</td><td class="second">60.07</td><td class="second">61.66</td><td class="second">38.57</td><td class="second">37.04</td></tr>
 <tr class="ours"><th scope="row">PID (ours)</th><td class="best">82.24</td><td class="best">69.83</td><td class="best">65.91</td><td class="best">66.90</td><td class="best">44.15</td><td class="best">42.68</td></tr>
-<tr class="grp"><th colspan="7">(B) Address source (fixed PID weights)</th></tr>
+</tbody></table>
+<!--/GEN:table-ablation-a-->
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Table 5</span>
+                <p><strong>Ablation of the output formulation.</strong> All models are trained on the same data with the same setup. “Token” decodes every coordinate token by token with the same weights as LA-3B (FT)<sup>†</sup>; <sup>§</sup> predicts boxes for one category at a time.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
+<!--GEN:table-ablation-b-->
+<table class="rt">
+<thead>
+<tr><th></th><th colspan="3" class="span">DIOR</th><th colspan="3" class="span">DOTAv2</th></tr>
+<tr><th>Model</th><th>F1@.5</th><th>F1@.75</th><th>mF1</th><th>F1@.5</th><th>F1@.75</th><th>mF1</th></tr>
+</thead><tbody>
 <tr><th scope="row">PID, predicted addr.</th><td>82.24</td><td>69.83</td><td>65.91</td><td>66.90</td><td>44.15</td><td>42.68</td></tr>
 <tr><th scope="row">PID, annotation addr.</th><td>91.32</td><td>76.58</td><td>72.25</td><td>89.22</td><td>55.71</td><td>54.26</td></tr>
 <tr><th scope="row">Δ</th><td>+9.08</td><td>+6.75</td><td>+6.34</td><td>+22.31</td><td>+11.55</td><td>+11.58</td></tr>
 </tbody></table>
-<!--/GEN:table-ablation-->
+<!--/GEN:table-ablation-b-->
               </div>
               <figcaption>
-                <span class="paper-table-number">Table 5</span>
-                <p><strong>Ablation of instance-addressed localization.</strong> (A) Output formulations under matched training; "token" decodes every coordinate token by token with the same weights. (B) PID with predicted versus annotation-derived addresses using the same weights.</p>
+                <span class="paper-table-number">Table 6</span>
+                <p><strong>Ablation of the address source.</strong> PID with its predicted addresses versus addresses derived from the annotations, using the same weights.</p>
               </figcaption>
             </figure>
           </div>
