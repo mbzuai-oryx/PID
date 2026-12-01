@@ -19,9 +19,9 @@
   <meta name="twitter:image:alt" content="Direct box localization compared with Parallel Instance Decoding">
   <title>Parallel Instance Decoding · Language-Guided Localization in Aerial Images</title>
   <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=pid-20261124">
-  <link rel="stylesheet" href="pid.css?v=pid-20261124">
-  <script defer src="script.js?v=pid-20261124"></script>
+  <link rel="stylesheet" href="styles.css?v=pid-20261201">
+  <link rel="stylesheet" href="pid.css?v=pid-20261201">
+  <script defer src="script.js?v=pid-20261201"></script>
 </head>
 <body class="academic-theme">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -82,7 +82,7 @@
               <source src="assets/videos/pid_showcase.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption><strong>One model, three requests per scene.</strong> PID points at every instance, opens every point into a box, then grounds a referring expression. All overlays are PID outputs on DOTAv2 images, shown as a 16:9 crop; the pacing is edited.</figcaption>
+          <figcaption><strong>Three tasks, one model.</strong> PID points at, detects and grounds objects in dense DOTAv2 aerial scenes.</figcaption>
         </figure>
       </div>
     </section>
@@ -176,7 +176,7 @@
           </div>
           <figcaption>
             <span class="paper-table-number">Video</span>
-            <p><strong>PID in action.</strong> PID points at every instance, then every point opens into its box in the same pass; each tile on the right is one point address, decoded in isolation. LocateAnything-3B fine-tuned on the same data (small panel) writes one box after another. Real-time playback of saved predictions; each bar stops at the response time measured for that image on one NVIDIA RTX A6000, and points and baseline boxes within a phase are evenly spaced.</p>
+            <p><strong>Decoding speed comparison.</strong> PID opens every point into its box in one parallel pass, while LocateAnything-3B fine-tuned on the same data writes boxes one after another. Playback is real time; each bar stops at the response time measured on one NVIDIA RTX A6000.</p>
           </figcaption>
         </figure>
 
