@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1512">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Parallel Instance Decoding (PID) predicts one point address per object and then all boxes in a single parallel pass, for fast and accurate language-guided localization in aerial images.">
   <link rel="canonical" href="https://shubhamrpatle.github.io/PID/">
   <meta property="og:title" content="Parallel Instance Decoding">
@@ -16,165 +16,174 @@
   <meta name="twitter:title" content="Parallel Instance Decoding">
   <meta name="twitter:description" content="Language-guided localization in aerial images with point addresses and parallel box prediction.">
   <meta name="twitter:image" content="https://shubhamrpatle.github.io/PID/assets/videos/pid_showcase_poster.jpg">
+  <meta name="twitter:image:alt" content="PID boxes on a dense aerial scene">
   <title>Parallel Instance Decoding · Language-Guided Localization in Aerial Images</title>
   <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="pid.css?v=20261201b">
-  <script defer src="pid.js?v=20261201b"></script>
+  <link rel="stylesheet" href="styles.css?v=pid-20261202">
+  <link rel="stylesheet" href="pid.css?v=pid-20261202">
+  <script defer src="script.js?v=pid-20261202"></script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+<body class="academic-theme">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="top" data-top>
-    <a class="mark" href="#top" aria-label="Parallel Instance Decoding, top of page"><i aria-hidden="true"></i>PID</a>
-    <nav aria-label="Page sections">
-      <a href="#method">Method</a>
-      <a href="#speed">Speed</a>
-      <a href="#results">Results</a>
-      <a href="#examples">Examples</a>
-      <a href="#cite">Cite</a>
-    </nav>
-  </header>
+  <nav class="side-nav" aria-label="Page sections" data-nav>
+    <a class="is-active" href="#teaser">Teaser</a>
+    <a href="#highlights">Highlights</a>
+    <a href="#speed">Speed</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#citation">Citation</a>
+  </nav>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="wrap hero-head">
-        <p class="eyebrow">Language-guided localization in aerial images</p>
-        <h1>Parallel Instance Decoding</h1>
-        <p class="lede">Point at every object first, then box them all in one pass. One model for detection, referring-expression grounding and pointing.</p>
+    <section class="hero" id="teaser">
+      <div class="hero-grid section-shell">
+        <div class="hero-copy reveal">
+          <h1>Parallel Instance <span>Decoding</span></h1>
+          <p class="hero-subtitle">for Language-Guided Localization in Aerial Images</p>
 
-        <p class="authors">
-          <a href="https://github.com/shubhamrpatle" target="_blank" rel="noreferrer">Shubham Patle<sup>1</sup></a>
-          <span>Muhammad Zaigham Zaheer<sup>1</sup></span>
-          <span>Mustansar Fiaz<sup>2</sup></span>
-          <a href="https://github.com/hanoonaR" target="_blank" rel="noreferrer">Hanoona Abdul Rasheed<sup>1</sup></a>
-          <a href="https://sites.google.com/view/fahadkhans/home" target="_blank" rel="noreferrer">Fahad Shahbaz Khan<sup>1</sup></a>
-          <a href="https://salman-h-khan.github.io/" target="_blank" rel="noreferrer">Salman Khan<sup>1</sup></a>
-        </p>
-
-        <div class="hero-foot">
-          <div class="orgs">
-            <a href="https://mbzuai.ac.ae/" target="_blank" rel="noreferrer"><sup>1</sup><img src="assets/affiliations/mbzuai.png" width="3304" height="1109" alt="Mohamed bin Zayed University of Artificial Intelligence"></a>
-            <a href="https://www.ibm.com/" target="_blank" rel="noreferrer"><sup>2</sup><img class="ibm" src="assets/affiliations/ibm.svg" width="1075" height="401" alt="IBM"></a>
+          <div class="authors" aria-label="Paper authors">
+            <a href="https://github.com/shubhamrpatle" target="_blank" rel="noreferrer">Shubham Patle<sup>1</sup></a>
+            <span>Muhammad Zaigham Zaheer<sup>1</sup></span>
+            <span>Mustansar Fiaz<sup>2</sup></span>
+            <a href="https://github.com/hanoonaR" target="_blank" rel="noreferrer">Hanoona Abdul Rasheed<sup>1</sup></a>
+            <a href="https://sites.google.com/view/fahadkhans/home" target="_blank" rel="noreferrer">Fahad Shahbaz Khan<sup>1</sup></a>
+            <a href="https://salman-h-khan.github.io/" target="_blank" rel="noreferrer">Salman Khan<sup>1</sup></a>
           </div>
-          <div class="links">
-            <span class="btn is-off" title="The arXiv link will be added once the paper is public">Paper <small>soon</small></span>
-            <a class="btn is-main" href="https://github.com/shubhamrpatle/PID" target="_blank" rel="noreferrer">Code</a>
-            <a class="btn" href="https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B" target="_blank" rel="noreferrer">Model</a>
-            <a class="btn" href="https://huggingface.co/datasets/shubhampatle/Pixel-PIVR-Magnified-v2/tree/591d53da15234597941394f2848740151209434b/refwave_v6_xview_corrected_20260914" target="_blank" rel="noreferrer">Data</a>
+
+          <p class="affiliations"><sup>1</sup> Mohamed bin Zayed University of Artificial Intelligence &nbsp;·&nbsp; <sup>2</sup> International Business Machines (IBM)</p>
+
+          <div class="affiliation-logos" aria-label="Paper affiliations in author index order">
+            <a class="affiliation-logo-link" href="https://mbzuai.ac.ae/" target="_blank" rel="noreferrer" aria-label="Visit the Mohamed bin Zayed University of Artificial Intelligence website">
+              <img class="affiliation-logo affiliation-logo-mbzuai" src="assets/affiliations/mbzuai.png" width="3304" height="1109" alt="Affiliation 1: Mohamed bin Zayed University of Artificial Intelligence">
+            </a>
+            <a class="affiliation-logo-link" href="https://www.ibm.com/" target="_blank" rel="noreferrer" aria-label="Visit the IBM website">
+              <img class="affiliation-logo affiliation-logo-ibm" src="assets/affiliations/ibm.svg" width="1075" height="401" alt="Affiliation 2: IBM">
+            </a>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-muted" aria-disabled="true" title="The arXiv link will be added once the paper is public">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6M9 16h6"/></svg>
+              Paper (coming soon)
+            </a>
+            <a class="button button-primary" href="https://github.com/shubhamrpatle/PID" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.57 9.57 0 0 1 12 6.82a9.5 9.5 0 0 1 2.5.34c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              Code
+            </a>
+            <a class="button button-muted" href="https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B" target="_blank" rel="noreferrer">🤗 Model</a>
+            <a class="button button-muted" href="https://huggingface.co/datasets/shubhampatle/Pixel-PIVR-Magnified-v2/tree/591d53da15234597941394f2848740151209434b/refwave_v6_xview_corrected_20260914" target="_blank" rel="noreferrer">🤗 Data</a>
           </div>
         </div>
-      </div>
 
-      <figure class="wrap stage">
-        <div class="frame">
-          <video controls autoplay muted loop playsinline preload="metadata" poster="assets/videos/pid_showcase_poster.jpg" width="1920" height="1080" aria-label="Five aerial scenes; in each, PID points at every instance, detects every instance, then grounds one referring expression">
-            <source src="assets/videos/pid_showcase.mp4" type="video/mp4">
-          </video>
-        </div>
-        <figcaption><b>Three tasks, one model.</b> PID points at, detects and grounds objects in dense DOTAv2 aerial scenes.</figcaption>
-      </figure>
-
-      <div class="wrap">
-        <dl class="numbers">
-          <div><dt>Response time, DOTAv2</dt><dd>−43.6<small>%</small></dd></div>
-          <div><dt>Response time, DIOR</dt><dd>−22.4<small>%</small></dd></div>
-          <div><dt>F1@0.50, DIOR</dt><dd>+8.3</dd></div>
-          <div><dt>F1@0.50, DOTAv2</dt><dd>+7.3</dd></div>
-        </dl>
-        <p class="numbers-note">Against LocateAnything-3B fine-tuned on the same data with the same training setup. On DOTAv2 test images with little overlap with the training imagery, the accuracy gain is smaller.</p>
+        <figure class="hero-media hero-showcase reveal" data-delay="1">
+          <div class="hero-video-shell">
+            <video controls autoplay muted loop playsinline preload="metadata" poster="assets/videos/pid_showcase_poster.jpg" width="1920" height="1080" aria-label="Five aerial scenes; in each, PID points at every instance, detects every instance, then grounds one referring expression">
+              <source src="assets/videos/pid_showcase.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Three tasks, one model.</strong> PID points at, detects and grounds objects in dense DOTAv2 aerial scenes.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="band" id="method">
-      <div class="wrap">
-        <header class="sec">
-          <span class="sec-no">01</span>
-          <h2>Find the objects first, then draw every box together</h2>
-          <p>Generative localization models write boxes one after another, so each new object adds decoding steps and each box depends on the boxes before it. PID separates <em>which</em> instances to localize from <em>where</em> their boxes are.</p>
-        </header>
+    <section class="section contributions-section" id="highlights">
+      <div class="section-shell">
+        <div class="main-contributions reveal">
+          <div class="contributions-heading">
+            <p class="kicker">Highlights</p>
+            <h2>We propose Parallel Instance Decoding</h2>
+          </div>
 
-        <div class="steps">
-<!--GEN:method-->
-<figure class="step"><div class="shot "><img src="assets/method/scene.jpg" width="1392" height="927" alt="" decoding="async"><span class="ask">plane</span></div><figcaption><span class="no">Input</span><h3>A reference</h3><p>A class name or a phrase, and the full aerial image.</p></figcaption></figure>
-<figure class="step"><div class="shot is-points"><img src="assets/method/scene.jpg" width="1392" height="927" alt="" decoding="async"><svg viewBox="0 0 464 309" aria-hidden="true"><g class="pts"><circle cx="11.9" cy="198.8" r="4.2"/><circle cx="41.6" cy="235.7" r="4.2"/><circle cx="47.7" cy="90.3" r="4.2"/><circle cx="68.2" cy="202.9" r="4.2"/><circle cx="82.5" cy="59.5" r="4.2"/><circle cx="96.9" cy="237.7" r="4.2"/><circle cx="107.1" cy="91.3" r="4.2"/><circle cx="126.6" cy="200.8" r="4.2"/><circle cx="137.8" cy="58.5" r="4.2"/><circle cx="154.2" cy="239.8" r="4.2"/><circle cx="166.5" cy="93.3" r="4.2"/><circle cx="184.9" cy="201.9" r="4.2"/><circle cx="197.2" cy="62.6" r="4.2"/><circle cx="213.6" cy="241.8" r="4.2"/><circle cx="223.8" cy="94.4" r="4.2"/><circle cx="242.3" cy="204.9" r="4.2"/><circle cx="254.6" cy="65.7" r="4.2"/><circle cx="252.5" cy="240.8" r="4.2"/><circle cx="283.2" cy="96.4" r="4.2"/><circle cx="298.6" cy="209.0" r="4.2"/><circle cx="328.3" cy="245.9" r="4.2"/><circle cx="354.9" cy="208.0" r="4.2"/><circle cx="381.5" cy="246.9" r="4.2"/><circle cx="413.3" cy="210.1" r="4.2"/></g></svg></div><figcaption><span class="no">Round 1</span><h3>Point at every instance</h3><p>The model writes one point address per matching object: 24 points in this crop.</p></figcaption></figure>
-<figure class="step"><div class="shot is-boxes"><img src="assets/method/scene.jpg" width="1392" height="927" alt="" decoding="async"><svg viewBox="0 0 464 309" aria-hidden="true"><g class="bxs"><rect x="-8.6" y="177.3" width="44.0" height="48.1" rx="1.5"/><rect x="19.0" y="214.2" width="46.1" height="49.2" rx="1.5"/><rect x="26.2" y="67.7" width="47.1" height="49.2" rx="1.5"/><rect x="46.7" y="178.3" width="45.1" height="49.2" rx="1.5"/><rect x="59.0" y="33.9" width="45.1" height="50.2" rx="1.5"/><rect x="76.4" y="215.2" width="45.1" height="49.2" rx="1.5"/><rect x="85.6" y="69.8" width="46.1" height="47.1" rx="1.5"/><rect x="106.1" y="178.3" width="43.0" height="49.2" rx="1.5"/><rect x="116.3" y="35.0" width="45.1" height="49.2" rx="1.5"/><rect x="132.7" y="217.2" width="46.1" height="50.2" rx="1.5"/><rect x="145.0" y="70.8" width="45.1" height="48.1" rx="1.5"/><rect x="163.4" y="181.4" width="46.1" height="48.1" rx="1.5"/><rect x="175.7" y="39.1" width="45.1" height="50.2" rx="1.5"/><rect x="190.0" y="219.3" width="47.1" height="49.2" rx="1.5"/><rect x="203.4" y="71.8" width="45.1" height="49.2" rx="1.5"/><rect x="219.7" y="184.5" width="45.1" height="48.1" rx="1.5"/><rect x="232.0" y="43.2" width="45.1" height="49.2" rx="1.5"/><rect x="246.4" y="221.3" width="47.1" height="48.1" rx="1.5"/><rect x="260.7" y="71.8" width="45.1" height="50.2" rx="1.5"/><rect x="278.1" y="183.4" width="43.0" height="51.2" rx="1.5"/><rect x="304.7" y="222.4" width="46.1" height="48.1" rx="1.5"/><rect x="334.4" y="185.5" width="44.0" height="49.2" rx="1.5"/><rect x="361.1" y="223.4" width="45.1" height="48.1" rx="1.5"/><rect x="392.8" y="187.5" width="46.1" height="47.1" rx="1.5"/></g><g class="pts small"><circle cx="11.9" cy="198.8" r="4.2"/><circle cx="41.6" cy="235.7" r="4.2"/><circle cx="47.7" cy="90.3" r="4.2"/><circle cx="68.2" cy="202.9" r="4.2"/><circle cx="82.5" cy="59.5" r="4.2"/><circle cx="96.9" cy="237.7" r="4.2"/><circle cx="107.1" cy="91.3" r="4.2"/><circle cx="126.6" cy="200.8" r="4.2"/><circle cx="137.8" cy="58.5" r="4.2"/><circle cx="154.2" cy="239.8" r="4.2"/><circle cx="166.5" cy="93.3" r="4.2"/><circle cx="184.9" cy="201.9" r="4.2"/><circle cx="197.2" cy="62.6" r="4.2"/><circle cx="213.6" cy="241.8" r="4.2"/><circle cx="223.8" cy="94.4" r="4.2"/><circle cx="242.3" cy="204.9" r="4.2"/><circle cx="254.6" cy="65.7" r="4.2"/><circle cx="252.5" cy="240.8" r="4.2"/><circle cx="283.2" cy="96.4" r="4.2"/><circle cx="298.6" cy="209.0" r="4.2"/><circle cx="328.3" cy="245.9" r="4.2"/><circle cx="354.9" cy="208.0" r="4.2"/><circle cx="381.5" cy="246.9" r="4.2"/><circle cx="413.3" cy="210.1" r="4.2"/></g></svg></div><figcaption><span class="no">Round 2</span><h3>Open all points at once</h3><p>Every address becomes a box in a single parallel pass: 24 boxes here.</p></figcaption></figure>
-<!--/GEN:method-->
-        </div>
-        <p class="note">Points and boxes are PID's own outputs on a crop of one DOTAv2 test image.</p>
-
-        <div class="duo">
-          <figure class="panel">
-            <figcaption><h3>Decoding order</h3></figcaption>
-            <div class="lane">
-              <p class="lane-name">Direct box <span>one box after another</span></p>
-              <div class="seq">
-                <span class="tok b">b<sub>1</sub></span><i></i><span class="tok b">b<sub>2</sub></span><i></i><span class="tok b">b<sub>3</sub></span><i></i><span class="tok ghost">…</span><i></i><span class="tok b">b<sub>N</sub></span>
+          <div class="contribution-grid">
+            <article class="contribution-card efficiency-card">
+              <div class="contribution-title">
+                <span class="contribution-number">1</span>
+                <h3>Efficiency gains</h3>
               </div>
-            </div>
-            <div class="lane is-pid">
-              <p class="lane-name">PID <span>two rounds</span></p>
-              <div class="seq">
-                <span class="group"><span class="tok p">p<sub>1</sub></span><i></i><span class="tok p">p<sub>2</sub></span><i></i><span class="tok ghost">…</span><i></i><span class="tok p">p<sub>N</sub></span></span>
-                <i class="wide"></i>
-                <span class="stack"><span class="tok b">b<sub>1</sub></span><span class="tok b">b<sub>2</sub></span><span class="tok ghost">…</span><span class="tok b">b<sub>N</sub></span></span>
+              <p class="efficiency-summary">We predict the boxes of all instances in one parallel pass, so latency grows much more slowly with the number of objects in the scene.</p>
+              <div class="contribution-stats">
+                <div class="contribution-stat">
+                  <span class="accent-label">22.4%&nbsp;Lower Latency on DIOR</span>
+                </div>
+                <div class="contribution-stat">
+                  <span class="accent-label">43.6%&nbsp;Lower Latency on DOTAv2</span>
+                </div>
               </div>
-              <p class="lane-foot"><span>Round 1 · points, in sequence per reference</span><span>Round 2 · all boxes, one pass</span></p>
-            </div>
-          </figure>
+            </article>
 
-          <figure class="panel">
-            <figcaption><h3>Instance-isolated attention</h3></figcaption>
-            <div class="mask">
-              <div class="grid" role="img" aria-label="Attention mask of the box pass: every box row attends to the image prefix and to its own segment, and to no other segment">
-                <span class="h"></span><span class="h">Image</span><span class="h">S<sub>1</sub></span><span class="h">S<sub>2</sub></span><span class="h">S<sub>3</sub></span><span class="h">S<sub>4</sub></span>
-                <span class="r">b<sub>1</sub></span><b class="img"></b><b class="own"></b><b></b><b></b><b></b>
-                <span class="r">b<sub>2</sub></span><b class="img"></b><b></b><b class="own"></b><b></b><b></b>
-                <span class="r">b<sub>3</sub></span><b class="img"></b><b></b><b></b><b class="own"></b><b></b>
-                <span class="r">b<sub>4</sub></span><b class="img"></b><b></b><b></b><b></b><b class="own"></b>
+            <article class="contribution-card">
+              <div class="contribution-title">
+                <span class="contribution-number">2</span>
+                <h3>Improved accuracy</h3>
               </div>
-              <ul class="key">
-                <li><b class="img"></b>Shared image prefix, seen by every box</li>
-                <li><b class="own"></b>Own segment: its reference and point address</li>
-                <li><b></b>Other instances, masked</li>
-              </ul>
-            </div>
-          </figure>
-        </div>
+              <p class="contribution-summary">Under the same data and training setup, PID improves F1@0.50 over the direct-box baseline by 8.3 points on DIOR and 7.3 points on DOTAv2.</p>
+              <div class="accuracy-points">
+                <span>Twice the small-object recall on DIOR</span>
+                <span>Strong grounding and pointing</span>
+              </div>
+            </article>
+          </div>
 
-        <div class="points">
-          <article><h3>Point-addressed localization</h3><p>Given a textual reference, the model first generates a variable-length set of point addresses, one for each matching instance.</p></article>
-          <article><h3>Independent boxes</h3><p>Each box attends to the full image, its reference and its own address, but not to the other boxes, so all boxes are predicted together.</p></article>
-          <article><h3>One model, three tasks</h3><p>A single model built on LocateAnything-3B predicts both addresses and boxes, and handles detection, grounding and pointing.</p></article>
+          <div class="contribution-point-grid">
+            <article class="contribution-point">
+              <span class="contribution-point-number">01</span>
+              <div>
+                <h3>Point-addressed localization</h3>
+                <p>We separate <em>which</em> object instances should be localized from <em>where</em> their boxes are placed. Given a textual reference, the model first generates a variable-length set of point addresses, one for each matching instance.</p>
+              </div>
+            </article>
+
+            <article class="contribution-point">
+              <span class="contribution-point-number">02</span>
+              <div>
+                <h3>Instance-isolated attention</h3>
+                <p>Each box attends to the full image, its reference and its own address, but not to the other boxes. All boxes are therefore independent and are predicted together in one parallel decoding pass.</p>
+              </div>
+            </article>
+
+            <article class="contribution-point">
+              <span class="contribution-point-number">03</span>
+              <div>
+                <h3>One model for three tasks</h3>
+                <p>A single model, built on LocateAnything-3B, predicts both the addresses and the boxes, and handles category-conditioned detection, referring-expression grounding and pointing.</p>
+              </div>
+            </article>
+
+            <article class="contribution-point">
+              <span class="contribution-point-number">04</span>
+              <div>
+                <h3>Accuracy and efficiency</h3>
+                <p>PID outperforms the direct-box baseline on DIOR and DOTAv2 while reducing complete-response latency, with the largest advantage in the denser DOTAv2 scenes. On DOTAv2 test images with little overlap with the training imagery, the accuracy gain is smaller.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="band is-dark" id="speed">
-      <div class="wrap">
-        <header class="sec">
-          <span class="sec-no">02</span>
-          <h2>Response time stays low as scenes get denser</h2>
-          <p>Direct-box models add decoding steps with every object. PID predicts all boxes of an image in one parallel pass, so its response time grows much more slowly.</p>
-        </header>
+    <section class="section speed-section" id="speed">
+      <div class="section-shell">
+        <div class="section-intro reveal">
+          <h2>Latency Stays Low in Dense Scenes</h2>
+        </div>
 
-        <figure class="stage">
-          <div class="frame">
+        <figure class="paper-table-card decoding-video reveal">
+          <div class="decoding-video-shell">
             <video controls autoplay muted loop playsinline preload="metadata" poster="assets/videos/pid_decoding_poster.jpg" width="1920" height="1080" aria-label="PID on four dense DOTAv2 scenes: points appear on every instance and then all open into boxes at once, next to LocateAnything-3B fine-tuned writing boxes one after another">
               <source src="assets/videos/pid_decoding.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption><b>Decoding speed comparison.</b> PID opens every point into its box in one parallel pass, while LocateAnything-3B fine-tuned on the same data writes boxes one after another. Playback is real time; each bar stops at the response time measured on one NVIDIA RTX A6000.</figcaption>
+          <figcaption>
+            <span class="paper-table-number">Video</span>
+            <p><strong>Decoding speed comparison.</strong> PID opens every point into its box in one parallel pass, while LocateAnything-3B fine-tuned on the same data writes boxes one after another. Playback is real time; each bar stops at the response time measured on one NVIDIA RTX A6000.</p>
+          </figcaption>
         </figure>
 
-        <div class="speed-grid">
-          <figure class="plot">
-            <figcaption>
-              <h3>Mean response time per image, DOTAv2</h3>
-              <ul class="legend"><li class="s-rex">Rex-Omni-3B</li><li class="s-base">LocateAnything-3B, fine-tuned</li><li class="s-pid">PID (ours)</li></ul>
-            </figcaption>
+        <div class="latency-split reveal">
+          <figure class="paper-table-card latency-chart">
+            <div class="figure-image-shell native-chart">
+              <ul class="series-legend"><li class="s-rex">Rex-Omni-3B</li><li class="s-base">LocateAnything-3B, fine-tuned</li><li class="s-pid">PID (ours)</li></ul>
 <!--GEN:latency-->
 <svg class="chart" viewBox="0 0 640 380" role="img" aria-labelledby="lat-t lat-d">
 <title id="lat-t">Mean response time per image by number of annotated objects, DOTAv2</title>
@@ -235,30 +244,114 @@
 <text class="end s-pid" x="576.0" y="198.8">10.4 s</text>
 </svg>
 <!--/GEN:latency-->
-            <p class="note">874 test images grouped by the number of annotated objects; logarithmic axis. Same run as the efficiency table, on NVIDIA A100 GPUs. For images with fewer than ten objects the three models are within 0.1 s of each other.</p>
+            </div>
+            <figcaption>
+              <span class="paper-table-number">DOTAv2</span>
+              <p>Mean response time per image for 874 test images, grouped by the number of annotated objects (logarithmic axis). For images with fewer than ten objects the three models are within 0.1 s of each other.</p>
+            </figcaption>
           </figure>
 
-          <dl class="deltas">
-            <div><dt>Time per image, DOTAv2</dt><dd><s>3.93 s</s> 2.22 s</dd></div>
-            <div><dt>Time per image, DIOR</dt><dd><s>0.99 s</s> 0.77 s</dd></div>
-            <div><dt>Correct boxes per second, DOTAv2</dt><dd><s>3.27</s> 8.33</dd></div>
-            <p>LocateAnything-3B fine-tuned on the same data, then PID.</p>
-          </dl>
+          <div class="latency-copy">
+            <p>Direct-box models write one box after another, so every additional object adds decoding steps. PID predicts all boxes of an image in one parallel pass, and its latency grows much more slowly as the number of objects increases.</p>
+            <div class="latency-stats">
+              <div class="latency-stat">
+                <span class="latency-value">3.93&nbsp;s → 2.22&nbsp;s</span>
+                <span class="latency-label">Time per image on DOTAv2</span>
+              </div>
+              <div class="latency-stat">
+                <span class="latency-value">0.99&nbsp;s → 0.77&nbsp;s</span>
+                <span class="latency-label">Time per image on DIOR</span>
+              </div>
+              <div class="latency-stat">
+                <span class="latency-value">3.27 → 8.33</span>
+                <span class="latency-label">Correct boxes per second on DOTAv2</span>
+              </div>
+            </div>
+            <p class="latency-note">Compared with LocateAnything-3B fine-tuned on the same data (Table 4).</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="results">
-      <div class="wrap">
-        <header class="sec">
-          <span class="sec-no">03</span>
-          <h2>Results</h2>
-          <p>Bold marks the best result in a column and underline the second best. <sup>†</sup> LocateAnything-3B fine-tuned by us on the same data as PID.</p>
-        </header>
+    <section class="section main-results-section" id="method">
+      <div class="section-shell">
+        <div class="section-intro reveal">
+          <h2>Method</h2>
+        </div>
 
-        <figure class="result">
-          <figcaption><h3>Category-conditioned detection</h3><p>Horizontal boxes under annotated-category queries. mF1 is the mean F1 over ten IoU thresholds (0.50–0.95).</p></figcaption>
-          <div class="scroll">
+        <figure class="paper-table-card teaser-figure reveal">
+          <div class="figure-image-shell">
+            <div class="steps">
+<!--GEN:method-->
+<figure class="step"><div class="shot "><img src="assets/method/scene.jpg" width="1392" height="927" alt="" decoding="async"><span class="ask">plane</span></div><figcaption><span class="no">Input</span><h3>A reference</h3><p>A class name or a phrase, and the full aerial image.</p></figcaption></figure>
+<figure class="step"><div class="shot is-points"><img src="assets/method/scene.jpg" width="1392" height="927" alt="" decoding="async"><svg viewBox="0 0 464 309" aria-hidden="true"><g class="pts"><circle cx="11.9" cy="198.8" r="4.2"/><circle cx="41.6" cy="235.7" r="4.2"/><circle cx="47.7" cy="90.3" r="4.2"/><circle cx="68.2" cy="202.9" r="4.2"/><circle cx="82.5" cy="59.5" r="4.2"/><circle cx="96.9" cy="237.7" r="4.2"/><circle cx="107.1" cy="91.3" r="4.2"/><circle cx="126.6" cy="200.8" r="4.2"/><circle cx="137.8" cy="58.5" r="4.2"/><circle cx="154.2" cy="239.8" r="4.2"/><circle cx="166.5" cy="93.3" r="4.2"/><circle cx="184.9" cy="201.9" r="4.2"/><circle cx="197.2" cy="62.6" r="4.2"/><circle cx="213.6" cy="241.8" r="4.2"/><circle cx="223.8" cy="94.4" r="4.2"/><circle cx="242.3" cy="204.9" r="4.2"/><circle cx="254.6" cy="65.7" r="4.2"/><circle cx="252.5" cy="240.8" r="4.2"/><circle cx="283.2" cy="96.4" r="4.2"/><circle cx="298.6" cy="209.0" r="4.2"/><circle cx="328.3" cy="245.9" r="4.2"/><circle cx="354.9" cy="208.0" r="4.2"/><circle cx="381.5" cy="246.9" r="4.2"/><circle cx="413.3" cy="210.1" r="4.2"/></g></svg></div><figcaption><span class="no">Round 1</span><h3>Point at every instance</h3><p>The model writes one point address per matching object: 24 points in this crop.</p></figcaption></figure>
+<figure class="step"><div class="shot is-boxes"><img src="assets/method/scene.jpg" width="1392" height="927" alt="" decoding="async"><svg viewBox="0 0 464 309" aria-hidden="true"><g class="bxs"><rect x="-8.6" y="177.3" width="44.0" height="48.1" rx="1.5"/><rect x="19.0" y="214.2" width="46.1" height="49.2" rx="1.5"/><rect x="26.2" y="67.7" width="47.1" height="49.2" rx="1.5"/><rect x="46.7" y="178.3" width="45.1" height="49.2" rx="1.5"/><rect x="59.0" y="33.9" width="45.1" height="50.2" rx="1.5"/><rect x="76.4" y="215.2" width="45.1" height="49.2" rx="1.5"/><rect x="85.6" y="69.8" width="46.1" height="47.1" rx="1.5"/><rect x="106.1" y="178.3" width="43.0" height="49.2" rx="1.5"/><rect x="116.3" y="35.0" width="45.1" height="49.2" rx="1.5"/><rect x="132.7" y="217.2" width="46.1" height="50.2" rx="1.5"/><rect x="145.0" y="70.8" width="45.1" height="48.1" rx="1.5"/><rect x="163.4" y="181.4" width="46.1" height="48.1" rx="1.5"/><rect x="175.7" y="39.1" width="45.1" height="50.2" rx="1.5"/><rect x="190.0" y="219.3" width="47.1" height="49.2" rx="1.5"/><rect x="203.4" y="71.8" width="45.1" height="49.2" rx="1.5"/><rect x="219.7" y="184.5" width="45.1" height="48.1" rx="1.5"/><rect x="232.0" y="43.2" width="45.1" height="49.2" rx="1.5"/><rect x="246.4" y="221.3" width="47.1" height="48.1" rx="1.5"/><rect x="260.7" y="71.8" width="45.1" height="50.2" rx="1.5"/><rect x="278.1" y="183.4" width="43.0" height="51.2" rx="1.5"/><rect x="304.7" y="222.4" width="46.1" height="48.1" rx="1.5"/><rect x="334.4" y="185.5" width="44.0" height="49.2" rx="1.5"/><rect x="361.1" y="223.4" width="45.1" height="48.1" rx="1.5"/><rect x="392.8" y="187.5" width="46.1" height="47.1" rx="1.5"/></g><g class="pts small"><circle cx="11.9" cy="198.8" r="4.2"/><circle cx="41.6" cy="235.7" r="4.2"/><circle cx="47.7" cy="90.3" r="4.2"/><circle cx="68.2" cy="202.9" r="4.2"/><circle cx="82.5" cy="59.5" r="4.2"/><circle cx="96.9" cy="237.7" r="4.2"/><circle cx="107.1" cy="91.3" r="4.2"/><circle cx="126.6" cy="200.8" r="4.2"/><circle cx="137.8" cy="58.5" r="4.2"/><circle cx="154.2" cy="239.8" r="4.2"/><circle cx="166.5" cy="93.3" r="4.2"/><circle cx="184.9" cy="201.9" r="4.2"/><circle cx="197.2" cy="62.6" r="4.2"/><circle cx="213.6" cy="241.8" r="4.2"/><circle cx="223.8" cy="94.4" r="4.2"/><circle cx="242.3" cy="204.9" r="4.2"/><circle cx="254.6" cy="65.7" r="4.2"/><circle cx="252.5" cy="240.8" r="4.2"/><circle cx="283.2" cy="96.4" r="4.2"/><circle cx="298.6" cy="209.0" r="4.2"/><circle cx="328.3" cy="245.9" r="4.2"/><circle cx="354.9" cy="208.0" r="4.2"/><circle cx="381.5" cy="246.9" r="4.2"/><circle cx="413.3" cy="210.1" r="4.2"/></g></svg></div><figcaption><span class="no">Round 2</span><h3>Open all points at once</h3><p>Every address becomes a box in a single parallel pass: 24 boxes here.</p></figcaption></figure>
+<!--/GEN:method-->
+            </div>
+          </div>
+          <figcaption>
+            <span class="paper-table-number">Idea</span>
+            <p><strong>Point first, then box everything at once.</strong> Direct-box models write boxes one after another. PID first points at every instance, then predicts all boxes in one parallel pass. Points and boxes are PID's own outputs on a crop of one DOTAv2 test image.</p>
+          </figcaption>
+        </figure>
+
+        <div class="reveal">
+        <div class="duo">
+          <figure class="paper-table-card panel">
+            <figcaption><h3>Decoding order</h3></figcaption>
+            <div class="lane">
+              <p class="lane-name">Direct box <span>one box after another</span></p>
+              <div class="seq">
+                <span class="tok b">b<sub>1</sub></span><i></i><span class="tok b">b<sub>2</sub></span><i></i><span class="tok b">b<sub>3</sub></span><i></i><span class="tok ghost">…</span><i></i><span class="tok b">b<sub>N</sub></span>
+              </div>
+            </div>
+            <div class="lane is-pid">
+              <p class="lane-name">PID <span>two rounds</span></p>
+              <div class="seq">
+                <span class="group"><span class="tok p">p<sub>1</sub></span><i></i><span class="tok p">p<sub>2</sub></span><i></i><span class="tok ghost">…</span><i></i><span class="tok p">p<sub>N</sub></span></span>
+                <i class="wide"></i>
+                <span class="stack"><span class="tok b">b<sub>1</sub></span><span class="tok b">b<sub>2</sub></span><span class="tok ghost">…</span><span class="tok b">b<sub>N</sub></span></span>
+              </div>
+              <p class="lane-foot"><span>Round 1 · points, in sequence per reference</span><span>Round 2 · all boxes, one pass</span></p>
+            </div>
+          </figure>
+
+          <figure class="paper-table-card panel">
+            <figcaption><h3>Instance-isolated attention</h3></figcaption>
+            <div class="mask">
+              <div class="grid" role="img" aria-label="Attention mask of the box pass: every box row attends to the image prefix and to its own segment, and to no other segment">
+                <span class="h"></span><span class="h">Image</span><span class="h">S<sub>1</sub></span><span class="h">S<sub>2</sub></span><span class="h">S<sub>3</sub></span><span class="h">S<sub>4</sub></span>
+                <span class="r">b<sub>1</sub></span><b class="img"></b><b class="own"></b><b></b><b></b><b></b>
+                <span class="r">b<sub>2</sub></span><b class="img"></b><b></b><b class="own"></b><b></b><b></b>
+                <span class="r">b<sub>3</sub></span><b class="img"></b><b></b><b></b><b class="own"></b><b></b>
+                <span class="r">b<sub>4</sub></span><b class="img"></b><b></b><b></b><b></b><b class="own"></b>
+              </div>
+              <ul class="key">
+                <li><b class="img"></b>Shared image prefix, seen by every box</li>
+                <li><b class="own"></b>Own segment: its reference and point address</li>
+                <li><b></b>Other instances, masked</li>
+              </ul>
+            </div>
+          </figure>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section main-results-section" id="results">
+      <div class="section-shell">
+        <div class="section-intro reveal">
+          <h2>Main Results</h2>
+        </div>
+
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>01</span>
+            <h3>Category-Conditioned Detection</h3>
+          </div>
+
+          <figure class="paper-table-card">
+            <div class="paper-table-image-wrap">
 <!--GEN:table-detection-->
 <table class="rt">
 <thead>
@@ -277,13 +370,23 @@
 <tr class="ours"><th scope="row">PID (ours)</th><td class="best">82.24</td><td class="best">69.83</td><td class="best">65.91</td><td class="second">66.90</td><td class="best">44.15</td><td class="best">42.68</td></tr>
 </tbody></table>
 <!--/GEN:table-detection-->
-          </div>
-        </figure>
+              </div>
+            <figcaption>
+              <span class="paper-table-number">Table 1</span>
+              <p><strong>Category-conditioned horizontal bounding-box detection</strong> under annotated-category queries. mF1 is the mean F1 over ten IoU thresholds (0.50–0.95). Bold: best; underline: second best. † indicates our fine-tuned variant.</p>
+            </figcaption>
+          </figure>
+        </div>
 
-        <div class="pair">
-          <figure class="result">
-            <figcaption><h3>Referring-expression grounding</h3><p>Single target; Acc@0.5, Acc@0.7 and mean IoU. <sup>*</sup> Reported in prior work.</p></figcaption>
-            <div class="scroll">
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>02</span>
+            <h3>Grounding and Pointing</h3>
+          </div>
+
+          <div class="paper-table-stack">
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
 <!--GEN:table-grounding-->
 <table class="rt">
 <thead>
@@ -300,11 +403,15 @@
 <tr class="ours"><th scope="row">PID (ours)</th><td class="second">78.99</td><td class="best">70.67</td><td class="second">70.59</td><td class="best">76.25</td><td class="best">57.21</td><td class="best">65.11</td></tr>
 </tbody></table>
 <!--/GEN:table-grounding-->
-            </div>
-          </figure>
-          <figure class="result">
-            <figcaption><h3>Pointing</h3><p>F1@Point for category queries (DIOR, DOTAv2) and expression queries (DIOR-RSVG, VRSBench-VG).</p></figcaption>
-            <div class="scroll">
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Table 2</span>
+                <p><strong>Single-target referring-expression grounding</strong> on DIOR-RSVG and VRSBench-VG (Acc@0.5, Acc@0.7 and mean IoU). * indicates results reported in prior work.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
 <!--GEN:table-pointing-->
 <table class="rt">
 <thead>
@@ -320,13 +427,24 @@
 <tr class="ours"><th scope="row">PID (ours)</th><td class="best">85.31</td><td class="second">68.28</td><td class="best">83.64</td><td class="best">86.53</td></tr>
 </tbody></table>
 <!--/GEN:table-pointing-->
-            </div>
-          </figure>
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Table 3</span>
+                <p><strong>Pointing (F1)</strong> for category-conditioned (DIOR, DOTAv2) and expression-conditioned (DIOR-RSVG, VRSBench-VG) queries.</p>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
-        <figure class="result">
-          <figcaption><h3>Inference efficiency</h3><p>Complete responses. TPI: seconds per image. BPS and CBPS: valid and correctly matched boxes per second (IoU 0.50), per worker.</p></figcaption>
-          <div class="scroll">
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>03</span>
+            <h3>Inference Efficiency</h3>
+          </div>
+
+          <div class="paper-table-stack">
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
 <!--GEN:table-efficiency-->
 <table class="rt">
 <thead>
@@ -338,16 +456,17 @@
 <tr class="ours"><th scope="row">PID (ours)</th><td class="best">0.768</td><td class="best">6.99</td><td class="best">5.50</td><td class="best">2.218</td><td class="best">13.30</td><td class="best">8.33</td></tr>
 </tbody></table>
 <!--/GEN:table-efficiency-->
-          </div>
-        </figure>
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Table 4</span>
+                <p><strong>Complete-response detection efficiency.</strong> TPI: seconds per image; BPS / CBPS: valid / correctly matched boxes per second (IoU 0.50 for correctness), reported per worker.</p>
+              </figcaption>
+            </figure>
 
-        <figure class="result">
-          <figcaption>
-            <h3>Small objects and dense scenes</h3>
-            <p>Recall at IoU 0.50 by object size relative to the image, and F1@0.50 by the number of objects per image. The second line under each group is the number of targets (scale) or images (density).</p>
-            <ul class="legend"><li class="s-rex">Rex-Omni-3B</li><li class="s-base">LocateAnything-3B, fine-tuned</li><li class="s-pid">PID (ours)</li></ul>
-          </figcaption>
-          <div class="minis">
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
+                <ul class="series-legend"><li class="s-rex">Rex-Omni-3B</li><li class="s-base">LocateAnything-3B, fine-tuned</li><li class="s-pid">PID (ours)</li></ul>
+                <div class="minis">
 <!--GEN:scale-->
 <figure class="mini"><figcaption><b>DIOR</b> · Object scale <span>Recall@0.50 (%)</span></figcaption>
 <svg class="chart" viewBox="0 0 440 220" role="img" aria-label="DIOR, object scale: Small Rex-Omni-3B 27.4, LA-3B (finetuned) 28.6, PID (ours) 59.1; Medium Rex-Omni-3B 64.1, LA-3B (finetuned) 55.7, PID (ours) 83.1; Large Rex-Omni-3B 66.9, LA-3B (finetuned) 59.3, PID (ours) 71.9">
@@ -498,12 +617,25 @@
 <text class="tick faint" x="366.7" y="208" text-anchor="middle">n=258</text>
 </svg></figure>
 <!--/GEN:scale-->
+                </div>
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Analysis</span>
+                <p><strong>Performance by object scale and scene density.</strong> Left: recall at IoU 0.50 by ground-truth box area relative to the image. Right: F1@0.50 within each scene-density bin. The line under each group gives the number of targets (scale) or images (density).</p>
+              </figcaption>
+            </figure>
           </div>
-        </figure>
+        </div>
 
-        <figure class="result">
-          <figcaption><h3>Ablation: instance-addressed localization</h3><p>(A) Output formulations under matched training; “token” decodes every coordinate token by token with the same weights, and <sup>§</sup> predicts boxes for one category at a time. (B) PID with predicted versus annotation-derived addresses, same weights.</p></figcaption>
-          <div class="scroll">
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>04</span>
+            <h3>Ablation Studies</h3>
+          </div>
+
+          <div class="paper-table-stack">
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
 <!--GEN:table-ablation-->
 <table class="rt">
 <thead>
@@ -521,57 +653,31 @@
 <tr><th scope="row">Δ</th><td>+9.08</td><td>+6.75</td><td>+6.34</td><td>+22.31</td><td>+11.55</td><td>+11.58</td></tr>
 </tbody></table>
 <!--/GEN:table-ablation-->
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band is-tint" id="examples">
-      <div class="wrap">
-        <header class="sec">
-          <span class="sec-no">04</span>
-          <h2>Examples</h2>
-          <p>Each strip shows ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned on the same data, and PID.</p>
-        </header>
-
-        <div class="gallery" data-gallery>
-          <div class="tabs" role="tablist" aria-label="Task">
-            <button type="button" role="tab" data-task="detection" aria-selected="true">Detection</button>
-            <button type="button" role="tab" data-task="grounding" aria-selected="false">Grounding</button>
-            <button type="button" role="tab" data-task="pointing" aria-selected="false">Pointing</button>
-          </div>
-
-          <div class="viewer">
-            <figure data-task="detection"><img src="assets/examples/detection_1.jpg" width="1600" height="583" alt="Detection on a DIOR image: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" decoding="async"><figcaption><b>Detection on DIOR.</b> All 20 benchmark categories are requested.</figcaption></figure>
-            <figure data-task="detection"><img src="assets/examples/detection_2.jpg" width="1600" height="583" alt="Detection on a second DIOR image: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" loading="lazy" decoding="async"><figcaption><b>Detection on DIOR.</b> All 20 benchmark categories are requested.</figcaption></figure>
-            <figure data-task="detection"><img src="assets/examples/detection_3.jpg" width="1600" height="583" alt="Detection on a DOTAv2 image: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" loading="lazy" decoding="async"><figcaption><b>Detection on DOTAv2.</b> All 18 benchmark categories are requested.</figcaption></figure>
-            <figure data-task="grounding"><img src="assets/examples/grounding_1.jpg" width="1600" height="583" alt="Grounding of a chimney in the middle: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" loading="lazy" decoding="async"><figcaption><b>Grounding.</b> “A chimney in the middle.”</figcaption></figure>
-            <figure data-task="grounding"><img src="assets/examples/grounding_2.jpg" width="1600" height="583" alt="Grounding of the second tennis court from above: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" loading="lazy" decoding="async"><figcaption><b>Grounding.</b> “The second from above tennis court located at the top-middle part of the image.”</figcaption></figure>
-            <figure data-task="grounding"><img src="assets/examples/grounding_3.jpg" width="1600" height="583" alt="Grounding of the ship towards the right edge: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" loading="lazy" decoding="async"><figcaption><b>Grounding.</b> “The ship positioned towards the right edge.”</figcaption></figure>
-            <figure data-task="pointing"><img src="assets/examples/pointing_1.jpg" width="1600" height="583" alt="Pointing at tennis courts: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" loading="lazy" decoding="async"><figcaption><b>Pointing.</b> “Point to: tennis court.”</figcaption></figure>
-            <figure data-task="pointing"><img src="assets/examples/pointing_2.jpg" width="1600" height="583" alt="Pointing at airplanes: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" loading="lazy" decoding="async"><figcaption><b>Pointing.</b> “Point to: airplane.”</figcaption></figure>
-            <figure data-task="pointing"><img src="assets/examples/pointing_3.jpg" width="1600" height="583" alt="Pointing at storage tanks: ground truth, Rex-Omni-3B, LocateAnything-3B fine-tuned and PID" loading="lazy" decoding="async"><figcaption><b>Pointing.</b> “Point to: storage tank.”</figcaption></figure>
-          </div>
-
-          <div class="pager">
-            <button type="button" data-prev aria-label="Previous example">←</button>
-            <span data-count aria-live="polite"></span>
-            <button type="button" data-next aria-label="Next example">→</button>
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Table 5</span>
+                <p><strong>Ablation of instance-addressed localization.</strong> (A) Output formulations under matched training; "token" decodes every coordinate token by token with the same weights. (B) PID with predicted versus annotation-derived addresses using the same weights.</p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="cite">
-      <div class="wrap cite">
-        <header class="sec">
-          <span class="sec-no">05</span>
-          <h2>Cite</h2>
+    <section class="section citation-section" id="citation">
+      <div class="section-shell citation-grid">
+        <div class="citation-copy reveal">
+          <p class="kicker">Citation</p>
+          <h2>Parallel Instance Decoding</h2>
           <p>If you find Parallel Instance Decoding useful for your research, please consider citing our work. The arXiv identifier will be added once the paper is public.</p>
-        </header>
-        <div class="bib">
-          <button type="button" data-copy>Copy</button>
-          <pre data-bib>@misc{patle2026pid,
+        </div>
+
+        <div class="bibtex-card reveal">
+          <div class="bibtex-top">
+            <span>BibTeX</span>
+            <button type="button" data-copy-bib><i aria-hidden="true">⧉</i> <span>Copy</span></button>
+          </div>
+          <pre data-bibtex>@misc{patle2026pid,
   title  = {Parallel Instance Decoding for Language-Guided Localization in Aerial Images},
   author = {Patle, Shubham and Zaheer, Muhammad Zaigham and Fiaz, Mustansar and Rasheed, Hanoona Abdul and Khan, Fahad Shahbaz and Khan, Salman},
   year   = {2026}
@@ -580,12 +686,5 @@
       </div>
     </section>
   </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <p>PID builds on <a href="https://github.com/NVlabs/Eagle/tree/main/Embodied" target="_blank" rel="noreferrer">LocateAnything</a> and the released LocateAnything-3B checkpoint.</p>
-      <p><a href="https://github.com/shubhamrpatle/PID" target="_blank" rel="noreferrer">Code</a> · <a href="https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B" target="_blank" rel="noreferrer">Model</a> · <a href="#top">Back to top</a></p>
-    </div>
-  </footer>
 </body>
 </html>
