@@ -71,7 +71,6 @@
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.57 9.57 0 0 1 12 6.82a9.5 9.5 0 0 1 2.5.34c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
               Code
             </a>
-            <a class="button button-muted" href="https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B" target="_blank" rel="noreferrer">🤗 Model</a>
           </div>
         </div>
 
@@ -621,56 +620,6 @@
               <figcaption>
                 <span class="paper-table-number">Analysis</span>
                 <p><strong>Performance by object scale and scene density.</strong> Left: recall at IoU 0.50 by ground-truth box area relative to the image. Right: F1@0.50 within each scene-density bin. The line under each group gives the number of targets (scale) or images (density).</p>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="results-table-group reveal">
-          <div class="results-group-heading">
-            <span>04</span>
-            <h3>Ablation Studies</h3>
-          </div>
-
-          <div class="paper-table-stack">
-            <figure class="paper-table-card">
-              <div class="paper-table-image-wrap">
-<!--GEN:table-ablation-a-->
-<table class="rt">
-<thead>
-<tr><th></th><th colspan="3" class="span">DIOR</th><th colspan="3" class="span">DOTAv2</th></tr>
-<tr><th>Model</th><th>F1@.5</th><th>F1@.75</th><th>mF1</th><th>F1@.5</th><th>F1@.75</th><th>mF1</th></tr>
-</thead><tbody>
-<tr><th scope="row">LA-3B (FT)<sup>†</sup>, token</th><td>70.37</td><td>59.53</td><td>55.94</td><td>55.55</td><td>32.64</td><td>32.36</td></tr>
-<tr><th scope="row">LA-3B (FT)<sup>†</sup></th><td>73.94</td><td class="second">63.75</td><td>59.94</td><td>59.62</td><td>36.33</td><td>35.28</td></tr>
-<tr><th scope="row">LA-3B (FT, class-iso.)<sup>§</sup></th><td class="second">75.45</td><td>63.69</td><td class="second">60.07</td><td class="second">61.66</td><td class="second">38.57</td><td class="second">37.04</td></tr>
-<tr class="ours"><th scope="row">PID (ours)</th><td class="best">82.24</td><td class="best">69.83</td><td class="best">65.91</td><td class="best">66.90</td><td class="best">44.15</td><td class="best">42.68</td></tr>
-</tbody></table>
-<!--/GEN:table-ablation-a-->
-              </div>
-              <figcaption>
-                <span class="paper-table-number">Table 5</span>
-                <p><strong>Ablation of the output formulation.</strong> All models are trained on the same data with the same setup. “Token” decodes every coordinate token by token with the same weights as LA-3B (FT)<sup>†</sup>; <sup>§</sup> predicts boxes for one category at a time.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="paper-table-card">
-              <div class="paper-table-image-wrap">
-<!--GEN:table-ablation-b-->
-<table class="rt">
-<thead>
-<tr><th></th><th colspan="3" class="span">DIOR</th><th colspan="3" class="span">DOTAv2</th></tr>
-<tr><th>Model</th><th>F1@.5</th><th>F1@.75</th><th>mF1</th><th>F1@.5</th><th>F1@.75</th><th>mF1</th></tr>
-</thead><tbody>
-<tr><th scope="row">PID, predicted addr.</th><td>82.24</td><td>69.83</td><td>65.91</td><td>66.90</td><td>44.15</td><td>42.68</td></tr>
-<tr><th scope="row">PID, annotation addr.</th><td>91.32</td><td>76.58</td><td>72.25</td><td>89.22</td><td>55.71</td><td>54.26</td></tr>
-<tr><th scope="row">Δ</th><td>+9.08</td><td>+6.75</td><td>+6.34</td><td>+22.31</td><td>+11.55</td><td>+11.58</td></tr>
-</tbody></table>
-<!--/GEN:table-ablation-b-->
-              </div>
-              <figcaption>
-                <span class="paper-table-number">Table 6</span>
-                <p><strong>Ablation of the address source.</strong> PID with its predicted addresses versus addresses derived from the annotations, using the same weights.</p>
               </figcaption>
             </figure>
           </div>
