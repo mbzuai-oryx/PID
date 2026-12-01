@@ -3,7 +3,8 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/common.sh"
 if (( $# != 2 )); then
   printf '%s\n' 'Usage: bash evaluate.sh [1-8 GPUs] /path/to/best.pt' \
-    'Use baseline instead of a checkpoint to evaluate released direct-box LA.' >&2
+    'Use baseline instead of a checkpoint to evaluate released direct-box LA.' \
+    'Use released with MODEL_DIR=/path/to/downloaded/PID model to evaluate the released PID weights.' >&2
   exit 2
 fi
 GPUS="$1"
@@ -15,6 +16,14 @@ checkpoint=()
 if [[ "$2" == baseline ]]; then
   METHOD=standard
   output_default="$WORK_ROOT/evaluation/baseline"
+elif [[ "$2" == released ]]; then
+  # Exported PID weights are loaded directly from MODEL_DIR; no training checkpoint is needed.
+  if [[ -z "${MODEL_DIR:-}" || ! -f "$MODEL_DIR/refwave_export.json" ]]; then
+    printf '%s\n' 'Set MODEL_DIR to a downloaded PID model folder (it contains refwave_export.json).' >&2
+    exit 2
+  fi
+  METHOD="${METHOD:-refwave}"
+  output_default="$MODEL_DIR/evaluation"
 else
   checkpoint=(--checkpoint "$2")
   output_default="$(dirname "$2")/evaluation"

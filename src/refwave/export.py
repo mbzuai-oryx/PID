@@ -29,7 +29,7 @@ def main():
     else:
         configure_lora_head(model, saved["config"]["lora_rank"])
     restore(model, saved["trainable_state"])
-    del saved["optimizer"]
+    saved.pop("optimizer", None)  # absent in no-optimizer copies
     if tuning == "lora":
         model.language_model = model.language_model.merge_and_unload()
     if hasattr(model.config, "use_llm_lora"):

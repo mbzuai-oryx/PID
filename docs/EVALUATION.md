@@ -25,6 +25,16 @@ bash evaluate.sh 4 baseline
 The loader restores the full trained state of the checkpoint, including the
 output head.
 
+To evaluate the released PID weights from Hugging Face instead of a training
+checkpoint, download the model folder and pass `released`:
+
+```bash
+MODEL_DIR=/path/to/ParallelInstanceDecoding-LocateAnything-3B bash evaluate.sh 4 released
+```
+
+The folder must contain `refwave_export.json`, which identifies the exported
+checkpoint. See [Hugging Face model release](../huggingface_release/README.md).
+
 For independent sequential decoding rather than class/address waves:
 
 ```bash

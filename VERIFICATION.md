@@ -1,5 +1,24 @@
 # Verification Scope
 
+## 2026-11-25: Hugging Face model release tooling
+
+- Added `huggingface_release/` (model card template, `prepare.sh`,
+  `verify_export.py`) and `evaluate.sh ... released`, which evaluates an exported
+  model folder without a training checkpoint. `src/refwave/` is unchanged.
+- The Hub copy of the selected Stage-2 `best.pt` at revision
+  `24d7f19e120601aada5d4b50d8ed113e6e741c43` reports SHA-256
+  `a1f8da46db0b3447b59900a848b035a11aeefa5b465f7a5faf6e2e64f52aedf3`, the hash the
+  paper evaluation verified.
+- Training records were checked for the exact prompts given in the model card:
+  `Point to all instances that match the following categories: {category}.`,
+  `Point to: {expression}.` and the Round-2 box prompt.
+- CPU tests with real LocateAnything-3B base weights (`LA_TEST_MODEL` and
+  `LA_TEST_RUNTIME_MODEL` set), CUDA hidden: **269 passed, 6 skipped**. This
+  includes the release decode check on real weights.
+- Not run here: the full export of the 42.2 GB checkpoint and its tensor-by-tensor
+  comparison, because this workstation lacks the disk space. `prepare.sh` runs
+  both and stops on any mismatch.
+
 ## 2026-11-24: Full fine-tuning only
 
 All models in the paper (PID and both direct-box baselines) were trained with
