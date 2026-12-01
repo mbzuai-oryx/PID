@@ -124,3 +124,31 @@
 .academic-theme .speed-image-shell {
   background: #eef1e4;
 }
+
+/* Decoding video above the latency chart. */
+.academic-theme .decoding-video {
+  margin-bottom: 36px;
+}
+
+.academic-theme .decoding-video-shell {
+  overflow: hidden;
+  background: #0b1a30;
+  border-radius: 14px 14px 0 0;
+}
+
+.academic-theme .decoding-video-shell video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* Showcase video in the hero, and the teaser figure moved to Method. */
+.academic-theme .hero-showcase .hero-video-shell video {
+  display: block;
+  height: auto;
+}
+
+.academic-theme .teaser-figure {
+  margin-bottom: 36px;
+}
