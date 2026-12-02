@@ -31,11 +31,12 @@ downloaded in step 2 of [Training](TRAINING.md#2-download-the-model-and-data) an
 | VRSBench-VG manifest | 16,159 | `c96aeb3d8aad` |
 
 The reported PID model was trained on eight GPUs, two epochs per stage, seed
-`20260908`, with the corrected release from step 2. `train.sh` defaults to the
-older `refwave_v1` records, so set `RECORDS_DIR` explicitly:
+`20260908`. The record counts and hashes above are those of the paper's own
+records; records rebuilt with the [data preparation guide](../data_preparation/README.md)
+are close to but not identical with them. Point `RECORDS_DIR` at your records:
 
 ```bash
-export RECORDS_DIR="$DATA_ROOT/refwave_v6_xview_corrected_20260914"
+export RECORDS_DIR="$DATA_ROOT/records"
 METHOD=refwave STAGE1_EPOCHS=2 STAGE2_EPOCHS=2 bash train_full.sh 8 both
 ```
 

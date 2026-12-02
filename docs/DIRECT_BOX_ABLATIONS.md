@@ -38,8 +38,7 @@ from its own method's Stage-1 `best.pt`, not RefWave's checkpoint for both metho
 ## Matched commands
 
 Run from `RefWave/` in the activated environment, one job per GPU allocation.
-These commands use the same default `refwave_v1` records (or the same exported
-`RECORDS_DIR` if configured), one epoch per stage and the same training defaults.
+These commands use the same records (the exported `RECORDS_DIR`), one epoch per stage and the same training defaults.
 Use identical epoch, batch, accumulation, seed and learning-rate overrides for
 the two methods. Clear `RUN_ROOT` and `CONTINUE_FROM` for fresh runs.
 

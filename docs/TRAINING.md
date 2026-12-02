@@ -2,7 +2,7 @@
 
 The method identifier `refwave` in commands and file names is PID; see [Naming](REPRODUCIBILITY.md#naming). Set up the environment first ([Installation](../INSTALL.md)).
 
-## 2. Download the Model and Data
+## 2. Download the Model and Prepare the Data
 
 ```bash
 export WORK_ROOT=/scratch/$USER/refwave-assets
@@ -13,59 +13,26 @@ Choose a writable persistent path on your cluster. With manual venv/Conda setup,
 export the **same** `WORK_ROOT` in every new shell and submission environment.
 Default when unset: the `refwave-assets/` sibling of this repository.
 
-The downloader bootstraps released [LocateAnything-3B](https://huggingface.co/nvidia/LocateAnything-3B),
-the existing image archives, and historical `refwave_v1/` records at pinned
-revisions. **For new training, follow it with the corrected-record download below.**
-The downloader remains pinned for old-run reproducibility; it does not automatically
-select the correction. Existing users with extracted images and model weights can
-skip `bash download.sh` and download only these records.
-
-The corrected release is
-[`refwave_v6_xview_corrected_20260914/`](https://huggingface.co/datasets/shubhampatle/Pixel-PIVR-Magnified-v2/tree/591d53da15234597941394f2848740151209434b/refwave_v6_xview_corrected_20260914).
-It contains **116,386 Stage-1, 39,851 Stage-2 and 740 validation episodes**.
-Both RefWave rounds and standard direct-box targets are stored in each episode.
-It repairs xView source category alignment and regenerates affected negatives;
-ambiguous grounding and confirmed benchmark-overlap episodes are quarantined.
-It does not include the rolled-back COD or grounding-balanced extensions.
-See [the correction guide](XVIEW_CORRECTED_V6.md) for counts and limitations.
-The historical dataset name does not imply magnified-crop training.
-
-Run on an internet-enabled node before requesting offline compute nodes.
-Public downloads need no Hugging Face login. Images are unchanged; this command
-downloads only records, manifests and documentation into your existing dataset root:
+`download.sh` fetches the released [LocateAnything-3B](https://huggingface.co/nvidia/LocateAnything-3B)
+at a pinned revision. It does not download training data: PID is trained on
+existing public datasets, which you obtain from their authors. Follow the
+[data preparation guide](../data_preparation/README.md) to download them and to build the
+training episodes, then export the locations in each training shell or
+submission script:
 
 ```bash
 export DATA_ROOT="$WORK_ROOT/dataset"
-hf download shubhampatle/Pixel-PIVR-Magnified-v2 \
-  --repo-type dataset \
-  --revision 591d53da15234597941394f2848740151209434b \
-  --include "refwave_v6_xview_corrected_20260914/*" --local-dir "$DATA_ROOT"
-export RECORDS_DIR="$DATA_ROOT/refwave_v6_xview_corrected_20260914"
+export RECORDS_DIR="$DATA_ROOT/records"
 export EVAL_RECORDS="$RECORDS_DIR/validation.jsonl"
 ```
 
-Keep `WORK_ROOT`, `DATA_ROOT` and `RECORDS_DIR` exported in each training shell or
-submission script. For validation inference, also keep `EVAL_RECORDS` exported;
-`evaluate.sh` otherwise retains its historical v1 validation default.
-`DATA_ROOT` contains `images/` and the versioned records directory; do not set it
-to the records subfolder itself. Split membership is defined by the JSONL files,
-not by all files in the reused image directories.
-Set `MODEL_DIR` to existing base LA weights if they are outside the default
-`$WORK_ROOT/LocateAnything-3B/`. This records-only command does not fetch weights
-or extract images. On a new machine, run `bash download.sh` first.
-No dataset or package audit is required by the training launcher.
-**Start a fresh run for corrected records. Do not switch records while resuming
-an old checkpoint.** Old weights still reflect old annotations and exposure.
+`DATA_ROOT` contains the image folders and the records directory; image paths in
+the records are relative to `DATA_ROOT`. Set `MODEL_DIR` to existing base
+LocateAnything-3B weights if they are outside the default
+`$WORK_ROOT/LocateAnything-3B/`. Do not switch records while resuming an old
+checkpoint.
 
-### Historical LAE-COD Extension
-
-The earlier `refwave_v2_cod/` extension was rolled back from the current dataset
-branch and is not part of v6. [Its old guide](LAE_COD_UPDATE.md) is retained
-for historical context, not as the current download recipe. The launcher's
-unset `RECORDS_DIR` default remains `refwave_v1` for compatibility with old runs;
-use the explicit export above for new corrected-data training.
-
-Reserve roughly 450 GiB of storage, including archives, extracted images,
+Reserve roughly 450 GiB of storage, including the source datasets,
 environment, model and checkpoints. Storage estimates are not GPU-memory
 estimates. Full fine-tuning also needs substantial host RAM for consolidated
 checkpoints; 256 GiB is a prudent starting request.
@@ -82,10 +49,8 @@ RefWave/
 refwave-assets/
   LocateAnything-3B/
   dataset/
-    refwave_v6_xview_corrected_20260914/{stage1,stage2,validation}.jsonl
-    refwave_v1/...             # preserved historical records
-    images/{train,validation}/...
-    archives/...
+    records/{stage1,stage2,validation}.jsonl
+    DIOR/, DOTAv2/, VRSBench/, ...   # images of the source datasets
   runs/
     refwave_full_8gpu_s1e2_s2e2_both_<UTC-timestamp>_<unique>/
       console.log

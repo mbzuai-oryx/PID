@@ -42,7 +42,8 @@ The PID model weights (fully fine-tuned LocateAnything-3B, the checkpoint evalua
 | Component | Location |
 | --- | --- |
 | Install the environment | [Installation guide](INSTALL.md) |
-| Download LocateAnything-3B, the images and the training records | [Training guide, step 2](docs/TRAINING.md#2-download-the-model-and-data) |
+| Download LocateAnything-3B | [Training guide, step 2](docs/TRAINING.md#2-download-the-model-and-prepare-the-data) |
+| Prepare the training data from the source datasets | [Data preparation guide](data_preparation/README.md) |
 | Train PID and the direct-box baselines (full fine-tuning, 1–8 GPUs, SLURM) | [Training guide](docs/TRAINING.md), [`train_full.sh`](train_full.sh), [`cluster.slurm`](cluster.slurm) |
 | Generate predictions from a trained checkpoint | [Evaluation guide](docs/EVALUATION.md) and [`evaluate.sh`](evaluate.sh) |
 | Score detection, grounding, pointing and efficiency under the paper's protocol | [`paper_evaluation/`](paper_evaluation/README.md) |
@@ -52,12 +53,12 @@ The method identifier in commands and file names is `refwave`, the project's wor
 
 ### 🚀 Quick Start
 
-After [installing the environment](INSTALL.md) and [downloading the model and data](docs/TRAINING.md#2-download-the-model-and-data), train PID with the paper's setting (eight GPUs, two epochs per stage) and generate validation predictions:
+After [installing the environment](INSTALL.md) and [downloading the model](docs/TRAINING.md#2-download-the-model-and-prepare-the-data) and [preparing the data](data_preparation/README.md), train PID with the paper's setting (eight GPUs, two epochs per stage) and generate validation predictions:
 
 ```bash
 export WORK_ROOT=/scratch/$USER/refwave-assets
 export DATA_ROOT="$WORK_ROOT/dataset"
-export RECORDS_DIR="$DATA_ROOT/refwave_v6_xview_corrected_20260914"
+export RECORDS_DIR="$DATA_ROOT/records"
 export EVAL_RECORDS="$RECORDS_DIR/validation.jsonl"
 
 METHOD=refwave STAGE1_EPOCHS=2 STAGE2_EPOCHS=2 bash train_full.sh 8 both

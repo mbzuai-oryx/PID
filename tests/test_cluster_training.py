@@ -180,20 +180,6 @@ def import_tool(name):
     return module
 
 
-def test_download_refuses_archive_traversal(tmp_path):
-    import io
-    import tarfile
-
-    tool = import_tool("download_refwave_assets")
-    path = tmp_path / "evil.tar"
-    with tarfile.open(path, "w") as tar:
-        member = tarfile.TarInfo("images/../../escape")
-        member.size = 1
-        tar.addfile(member, io.BytesIO(b"x"))
-    with pytest.raises(ValueError, match="Unsafe"):
-        tool.extract_archive(path, tmp_path / "data")
-
-
 def test_pinned_eagle_mtp_signature_uses_constructor_block_size():
     helper = SimpleNamespace(block_size=6, get_targets_flag_with_mtp=lambda ids: {"input_ids": ids})
     ids = torch.tensor([1, 2])
