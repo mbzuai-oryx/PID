@@ -42,6 +42,5 @@ exec "$PYTHON_BIN" -m torch.distributed.run --standalone --nnodes=1 --nproc_per_
   --output "${EVAL_OUTPUT:-$output_default}" --method "${METHOD:-refwave}" \
   --class-wave "${CLASS_WAVE:-18}" --box-wave "${BOX_WAVE:-200}" \
   --round2-execution "$ROUND2_EXECUTION" \
-  --max-sequence "${MAX_SEQUENCE:-32768}" \
   --image-token-limit "${IMAGE_TOKEN_LIMIT:-6000}" --max-new-tokens "${MAX_NEW_TOKENS:-16384}" \
   --limit "${EVAL_LIMIT:-0}" --seed "${SEED:-20260908}" "${checkpoint[@]}"
