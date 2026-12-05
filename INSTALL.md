@@ -7,7 +7,7 @@ CUDA-12.1-compatible NVIDIA driver.
 Clone this standalone repository, not the old Pixel-PIVR repository:
 
 ```bash
-git clone https://github.com/shubhamrpatle/PID.git
+git clone https://github.com/mbzuai-oryx/PID.git
 cd PID
 ```
 

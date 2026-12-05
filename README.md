@@ -11,7 +11,7 @@
 <sup>1</sup> Mohamed bin Zayed University of Artificial Intelligence · <sup>2</sup> International Business Machines (IBM)
 
 [![Paper](https://img.shields.io/badge/📄_Paper-arXiv_(coming_soon)-blue)](#-citation)
-[![Project Page](https://img.shields.io/badge/🌐_Project-Page-blue)](https://shubhamrpatle.github.io/PID/)
+[![Project Page](https://img.shields.io/badge/🌐_Project-Page-blue)](https://mbzuai-oryx.github.io/PID/)
 [![Model](https://img.shields.io/badge/🤗_Model-Hugging_Face-yellow)](https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green)](LICENSE)
 

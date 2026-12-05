@@ -34,8 +34,8 @@ reference and its own address, but not to the other boxes, so the boxes do not
 depend on each other and can be predicted together. The same model performs
 category-conditioned detection, referring-expression grounding and pointing.
 
-- **Code:** [shubhamrpatle/PID](https://github.com/shubhamrpatle/PID)
-- **Project page:** [Parallel Instance Decoding](https://shubhamrpatle.github.io/PID/)
+- **Code:** [mbzuai-oryx/PID](https://github.com/mbzuai-oryx/PID)
+- **Project page:** [Parallel Instance Decoding](https://mbzuai-oryx.github.io/PID/)
 - **Base model:** [nvidia/LocateAnything-3B](https://huggingface.co/nvidia/LocateAnything-3B)
 
 ## Model details
@@ -58,14 +58,14 @@ the project's working name; read it as PID.
 
 ## Important loading note
 
-Use this checkpoint with the released [PID code](https://github.com/shubhamrpatle/PID).
+Use this checkpoint with the released [PID code](https://github.com/mbzuai-oryx/PID).
 `AutoModel.from_pretrained(..., trust_remote_code=True)` loads the
 LocateAnything architecture, but the two-round PID inference (address
 prediction, then the instance-isolated parallel box pass) is implemented in
 the code repository.
 
 ```bash
-git clone https://github.com/shubhamrpatle/PID.git
+git clone https://github.com/mbzuai-oryx/PID.git
 cd PID
 # Create the environment as described in INSTALL.md (Python 3.10, PyTorch 2.5.1, CUDA 12.1).
 
@@ -89,9 +89,9 @@ bash evaluate.sh 4 released
 ```
 
 Then follow the repository's
-[evaluation guide](https://github.com/shubhamrpatle/PID/blob/main/docs/EVALUATION.md).
+[evaluation guide](https://github.com/mbzuai-oryx/PID/blob/main/docs/EVALUATION.md).
 The benchmark numbers in the paper were scored with the code in
-[`paper_evaluation/`](https://github.com/shubhamrpatle/PID/blob/main/paper_evaluation/README.md).
+[`paper_evaluation/`](https://github.com/mbzuai-oryx/PID/blob/main/paper_evaluation/README.md).
 
 ## Prompts
 
