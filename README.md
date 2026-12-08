@@ -10,7 +10,7 @@
 
 <sup>1</sup> Mohamed bin Zayed University of Artificial Intelligence · <sup>2</sup> International Business Machines (IBM)
 
-[![Paper](https://img.shields.io/badge/📄_Paper-arXiv_(coming_soon)-blue)](#-citation)
+[![Paper](https://img.shields.io/badge/📄_Paper-arXiv_2612.11701-b31b1b)](https://arxiv.org/abs/2612.11701)
 [![Project Page](https://img.shields.io/badge/🌐_Project-Page-blue)](https://mbzuai-oryx.github.io/PID/)
 [![Model](https://img.shields.io/badge/🤗_Model-Hugging_Face-yellow)](https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green)](LICENSE)
@@ -165,13 +165,15 @@ Apache-2.0, see [LICENSE](LICENSE). Third-party attribution is in [THIRD_PARTY.m
 
 ## 📜 Citation
 
-The arXiv identifier will be added here once the paper is public.
-
 ```bibtex
 @misc{patle2026pid,
   title  = {Parallel Instance Decoding for Language-Guided Localization in Aerial Images},
   author = {Patle, Shubham and Zaheer, Muhammad Zaigham and Fiaz, Mustansar and Rasheed, Hanoona Abdul and Khan, Fahad Shahbaz and Khan, Salman},
-  year   = {2026}
+  year   = {2026},
+  eprint = {2612.11701},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url    = {https://arxiv.org/abs/2612.11701}
 }
 ```
 
