@@ -2,6 +2,8 @@
 
 # Parallel Instance Decoding for Language-Guided Localization in Aerial Images
 
+### ICLR 2027
+
 <p align="center">
   <img src="assets/branding/colored_line.png" width="100%" alt="">
 </p>
@@ -10,12 +12,17 @@
 
 <sup>1</sup> Mohamed bin Zayed University of Artificial Intelligence · <sup>2</sup> International Business Machines (IBM)
 
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4b44ce)](https://iclr.cc/Conferences/2027)
 [![Paper](https://img.shields.io/badge/📄_Paper-arXiv_2612.11701-b31b1b)](https://arxiv.org/abs/2612.11701)
 [![Project Page](https://img.shields.io/badge/🌐_Project-Page-blue)](https://mbzuai-oryx.github.io/PID/)
 [![Model](https://img.shields.io/badge/🤗_Model-Hugging_Face-yellow)](https://huggingface.co/shubhampatle/ParallelInstanceDecoding-LocateAnything-3B)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green)](LICENSE)
 
 </div>
+
+## 📢 News
+
+- **PID is accepted to ICLR 2027.**
 
 ## 📝 Abstract
 
@@ -166,14 +173,12 @@ Apache-2.0, see [LICENSE](LICENSE). Third-party attribution is in [THIRD_PARTY.m
 ## 📜 Citation
 
 ```bibtex
-@misc{patle2026pid,
-  title  = {Parallel Instance Decoding for Language-Guided Localization in Aerial Images},
-  author = {Patle, Shubham and Zaheer, Muhammad Zaigham and Fiaz, Mustansar and Rasheed, Hanoona Abdul and Khan, Fahad Shahbaz and Khan, Salman},
-  year   = {2026},
-  eprint = {2612.11701},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
-  url    = {https://arxiv.org/abs/2612.11701}
+@inproceedings{patle2026pid,
+  title     = {Parallel Instance Decoding for Language-Guided Localization in Aerial Images},
+  author    = {Patle, Shubham and Zaheer, Muhammad Zaigham and Fiaz, Mustansar and Rasheed, Hanoona Abdul and Khan, Fahad Shahbaz and Khan, Salman},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2612.11701}
 }
 ```
 

@@ -24,7 +24,7 @@ tags:
 
 This repository contains the fully fine-tuned LocateAnything-3B checkpoint for
 **Parallel Instance Decoding (PID)** from *Parallel Instance Decoding for
-Language-Guided Localization in Aerial Images*.
+Language-Guided Localization in Aerial Images* (ICLR 2027).
 
 Given a textual reference (a class name or a phrase), PID first generates one
 point address for every matching object instance and then predicts the
@@ -34,7 +34,7 @@ reference and its own address, but not to the other boxes, so the boxes do not
 depend on each other and can be predicted together. The same model performs
 category-conditioned detection, referring-expression grounding and pointing.
 
-- **Paper:** [arXiv:2612.11701](https://arxiv.org/abs/2612.11701)
+- **Paper:** ICLR 2027, [arXiv:2612.11701](https://arxiv.org/abs/2612.11701)
 - **Code:** [mbzuai-oryx/PID](https://github.com/mbzuai-oryx/PID)
 - **Project page:** [Parallel Instance Decoding](https://mbzuai-oryx.github.io/PID/)
 - **Base model:** [nvidia/LocateAnything-3B](https://huggingface.co/nvidia/LocateAnything-3B)
@@ -209,14 +209,12 @@ in absolute time.
 ## Citation
 
 ```bibtex
-@misc{patle2026pid,
-  title  = {Parallel Instance Decoding for Language-Guided Localization in Aerial Images},
-  author = {Patle, Shubham and Zaheer, Muhammad Zaigham and Fiaz, Mustansar and Rasheed, Hanoona Abdul and Khan, Fahad Shahbaz and Khan, Salman},
-  year   = {2026},
-  eprint = {2612.11701},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
-  url    = {https://arxiv.org/abs/2612.11701}
+@inproceedings{patle2026pid,
+  title     = {Parallel Instance Decoding for Language-Guided Localization in Aerial Images},
+  author    = {Patle, Shubham and Zaheer, Muhammad Zaigham and Fiaz, Mustansar and Rasheed, Hanoona Abdul and Khan, Fahad Shahbaz and Khan, Salman},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2612.11701}
 }
 ```
 
